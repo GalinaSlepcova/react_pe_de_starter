@@ -4,15 +4,22 @@ import type { Product } from "../types";
 interface ProductDetailPageProps {
   product: Product;
   onBack: () => void;
+  onAddToOrder: (
+    product: Product,
+    variantId: number,
+    quantity: number
+  ) => void;
 }
 
 function ProductDetailPage({
   product,
   onBack,
+  onAddToOrder,
 }: ProductDetailPageProps) {
   const [selectedVariantId, setSelectedVariantId] = useState(
     product.variants[0]?.id ?? ""
   );
+  const [quantity, setQuantity] = useState(1);
 
   const selectedVariant = product.variants.find(
     (variant) => variant.id === Number(selectedVariantId)
@@ -58,12 +65,42 @@ function ProductDetailPage({
               </option>
             ))}
           </select>
-
           {selectedVariant && (
+            <>
             <p>
               Остаток выбранного размера: {selectedVariant.quantity} шт.
             </p>
-          )}
+            <label htmlFor="product-quantity">
+              Количество:
+            </label>
+            <input
+            id="product-quantity"
+            type="number"
+            min="1"
+            max={selectedVariant.quantity}
+            value={quantity}
+            onChange={(event) =>
+              setQuantity(Number(event.target.value))
+            }
+          />
+          </>
+        )}
+        {selectedVariant && (
+          <button
+          type="button"
+          className="btn btn-primary"
+          disabled={
+            selectedVariant.quantity === 0 ||
+            quantity < 1 ||
+            quantity > selectedVariant.quantity
+        }
+        onClick={() =>
+          onAddToOrder(product, selectedVariant.id, quantity)
+        }
+        >
+           Добавить в заказ
+           </button>
+        )}
         </div>
       </div>
     </section>

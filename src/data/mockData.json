@@ -6,7 +6,7 @@
       {
         "id": 1,
         "login": "client1",
-        "full_name": "Иванов Алексей Сергеевич",
+        "full_name": "Слепцова Галина Николаевна",
         "role_code": "client",
         "role_name": "Клиент"
       },
@@ -60,7 +60,7 @@
         "composition": "Сетка, полиуретан, EVA-подошва",
         "description": "Лёгкие беговые кроссовки с амортизирующей подошвой для города и зала.",
         "base_price": 5600,
-        "image": "/images/airrun.png",
+        "image": "public/images/AirRun.avif",
         "variants": [
           {
             "id": 101,
@@ -93,7 +93,7 @@
         "composition": "Натуральная кожа, натуральный мех, ТЭП",
         "description": "Утеплённые зимние ботинки с противоскользящим протектором.",
         "base_price": 11200,
-        "image": "/images/nordic_boot.png",
+        "image": "public/images/i.webp",
         "variants": [
           {
             "id": 201,
@@ -121,7 +121,7 @@
         "composition": "Натуральная кожа, текстильная подкладка",
         "description": "Классические дерби для офиса и деловых встреч.",
         "base_price": 7600,
-        "image": "",
+        "image": "public/images/kr.webp",
         "variants": [
           {
             "id": 301,

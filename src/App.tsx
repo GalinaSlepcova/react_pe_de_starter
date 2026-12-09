@@ -120,6 +120,41 @@ export default function App() {
     setDraftItems([]);
     setScreen("catalog");
   };
+  
+  const handleAddToOrder = (product, variantId, quantity) => {
+    const variant = product.variants.find(
+      (item) => item.id === variantId
+    );
+    if (!variant || quantity < 1 || quantity > variant.quantity) {
+      setNotice({
+        type: "error",
+        title: "Ошибка",
+        message: "Недостаточно товара на складе.",
+      });
+      return;
+    }
+    
+    const newItem = {
+    variant_id: variant.id,
+    product_id: product.id,
+    product_name: product.name,
+    manufacturer_name: product.manufacturer_name,
+    size: variant.size,
+    quantity: quantity,
+    unit_price: product.base_price,
+  };
+  
+  setDraftItems((prev) => [...prev, newItem]);
+
+  setNotice({
+    type: "info",
+    title: "Товар добавлен",
+    message: `${product.name} (${variant.size}) добавлен в заказ.`,
+    
+  });
+
+};
+
 
   const handleConfirmOrder = () => {
     const orderOwner = targetClient || user;
@@ -172,7 +207,7 @@ export default function App() {
           onClick={() => navigateTo("catalog")}
         >
           <img
-            src="/logo.png"
+            src="src/assets/hero.png"
             alt="Логотип"
           />
           <div>
@@ -291,6 +326,7 @@ export default function App() {
           <ProductDetailPage
             product={selectedProduct}
             onBack={() => navigateTo("catalog")}
+            onAddToOrder={handleAddToOrder}
           />
           )}
 
